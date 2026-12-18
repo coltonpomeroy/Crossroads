@@ -53,22 +53,18 @@ function crossroads_commons_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'crossroads_commons_enqueue_assets' );
 
 /**
- * Inject MailerLite Universal popup script into <head>.
+ * Print the Mailchimp connected-site loader in <head>.
+ *
+ * Mailchimp detects this site and serves the newsletter popup only when the
+ * exact snippet (id="mcjs") is present. wp_enqueue_script() rewrites that id,
+ * so the tag Mailchimp generated is printed directly.
  */
-function crossroads_commons_mailerlite() {
+function crossroads_commons_mailchimp_connected_site() {
     ?>
-    <!-- MailerLite Universal -->
-    <script>
-        (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
-        .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
-        n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
-        (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
-        ml('account', '2240989');
-    </script>
-    <!-- End MailerLite Universal -->
+    <script id="mcjs">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,"script","https://chimpstatic.com/mcjs-connected/js/users/28469471a5da4b7d5c1347ec2/f4bb69fc63a045067c1b0a70c.js");</script>
     <?php
 }
-add_action( 'wp_head', 'crossroads_commons_mailerlite' );
+add_action( 'wp_head', 'crossroads_commons_mailchimp_connected_site' );
 
 /**
  * Register block pattern category and manually register new patterns.
